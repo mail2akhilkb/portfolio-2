@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akhil K Baburaj | Digital Marketing Specialist & Web Developer</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            900: '#4c1d95',
+                        },
+                        cyanBrand: {
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                        },
+                        darkBg: '#090d16',
+                        darkCard: '#111827',
+                        darkCardMuted: '#1f2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts & Lucide Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-nav {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #a78bfa 0%, #22d3ee 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-darkBg dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-brand-500 to-cyanBrand-400 z-50 transition-all duration-100" style="width: 0%"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 w-full z-40 glass-nav border-b border-slate-200/50 dark:border-slate-800/40 bg-white/75 dark:bg-darkBg/75 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo Integration -->
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <a href="#about" class="flex items-center gap-2 group">
+                        <!-- Incorporates the logo 'A LOGO.png' which will auto-invert dynamically in Dark Mode for perfect visibility -->
+                        <img src="A LOGO.png" alt="AK Logo" class="h-12 w-auto object-contain dark:invert transition-all duration-300 group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/120x48/8b5cf6/ffffff?text=Akhil+K+B'">
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-sm font-medium text-slate-600 hover:text-brand-500 dark:text-slate-300 dark:hover:text-brand-400 transition-colors">About</a>
+                    <a href="#experience" class="text-sm font-medium text-slate-600 hover:text-brand-500 dark:text-slate-300 dark:hover:text-brand-400 transition-colors">Experience</a>
+                    <a href="#skills" class="text-sm font-medium text-slate-600 hover:text-brand-500 dark:text-slate-300 dark:hover:text-brand-400 transition-colors">Skills</a>
+                    <a href="#credentials" class="text-sm font-medium text-slate-600 hover:text-brand-500 dark:text-slate-300 dark:hover:text-brand-400 transition-colors">Certifications</a>
+                    <a href="#contact" class="px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-brand-600 to-cyanBrand-500 hover:from-brand-700 hover:to-cyanBrand-600 rounded-xl transition-all shadow-md shadow-brand-500/10 hover:shadow-brand-500/20 hover:-translate-y-0.5 transform">Let's Connect</a>
+                    
+                    <!-- Dark Mode Toggle -->
+                    <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 hover:scale-105 transition-all" aria-label="Toggle Theme">
+                        <i data-lucide="moon" id="theme-icon" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center gap-3">
+                    <button id="theme-toggle-mobile" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300" aria-label="Toggle Theme Mobile">
+                        <i data-lucide="moon" id="theme-icon-mobile" class="w-5 h-5"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-6 bg-white dark:bg-darkBg border-b border-slate-200 dark:border-slate-800/80 transition-all">
+            <div class="flex flex-col space-y-3">
+                <a href="#about" class="mobile-link text-base font-medium py-2.5 border-b border-slate-100 dark:border-slate-800">About</a>
+                <a href="#experience" class="mobile-link text-base font-medium py-2.5 border-b border-slate-100 dark:border-slate-800">Experience</a>
+                <a href="#skills" class="mobile-link text-base font-medium py-2.5 border-b border-slate-100 dark:border-slate-800">Skills</a>
+                <a href="#credentials" class="mobile-link text-base font-medium py-2.5 border-b border-slate-100 dark:border-slate-800">Certifications</a>
+                <a href="#contact" class="mobile-link inline-block text-center px-4 py-3 text-base font-semibold text-white bg-gradient-to-r from-brand-600 to-cyanBrand-500 rounded-xl shadow-md">Let's Connect</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero / Header Section -->
+    <header class="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden">
+        <!-- Visual Background Accents -->
+        <div class="absolute top-1/4 left-5 w-80 h-80 bg-brand-500/15 dark:bg-brand-500/20 rounded-full blur-[100px] -z-10 animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-5 w-96 h-96 bg-cyanBrand-500/10 dark:bg-cyanBrand-500/15 rounded-full blur-[120px] -z-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Hero Text Content -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/40 border border-brand-100 dark:border-brand-900/60">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                    <span class="text-xs font-semibold text-brand-700 dark:text-brand-300 uppercase tracking-wider">Available for Immediate Joining</span>
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight">
+                    <span class="block text-slate-900 dark:text-white text-3xl sm:text-4xl">Hi, I'm</span>
+                    <span class="block mt-1.5 bg-gradient-to-r from-brand-500 via-purple-400 to-cyanBrand-400 bg-clip-text text-transparent">
+                        Akhil K Baburaj
+                    </span>
+                </h1>
+
+                <!-- Professional Subtitle -->
+                <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+                    A dedicated <span class="font-bold text-brand-600 dark:text-brand-400">Digital Marketing Specialist</span> & <span class="font-bold text-cyanBrand-500 dark:text-cyanBrand-400">Web Developer</span>. Bridging the gap between robust SEO, hyper-targeted ad campaigns, and highly optimized web interfaces that drive conversion.
+                </p>
+
+                <!-- Actions -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-3">
+                    <a href="#contact" class="inline-flex items-center justify-center px-7 py-4 border border-transparent text-base font-bold rounded-xl text-white bg-gradient-to-r from-brand-600 to-cyanBrand-500 hover:from-brand-700 hover:to-cyanBrand-600 shadow-lg shadow-brand-500/25 transition-all transform hover:-translate-y-0.5">
+                        Build with Me <i data-lucide="arrow-right" class="ml-2 w-5 h-5"></i>
+                    </a>
+                    <!-- Direct link to updated resume PDF file 'Akhil Kb_DME akhil (1).pdf' -->
+                    <a href="Akhil%20Kb_DME%20akhil%20(1).pdf" target="_blank" class="inline-flex items-center justify-center px-7 py-4 border border-slate-300 dark:border-slate-800 text-base font-bold rounded-xl text-slate-700 dark:text-slate-200 bg-white dark:bg-darkCard hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-all transform hover:-translate-y-0.5">
+                        View Resume (PDF) <i data-lucide="file-text" class="ml-2 w-5 h-5"></i>
+                    </a>
+                </div>
+
+                <!-- Live Quick Metrics -->
+                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-slate-200 dark:border-slate-800/60 max-w-md mx-auto lg:mx-0">
+                    <div>
+                        <span class="block text-2.5xl sm:text-3xl font-extrabold text-brand-600 dark:text-brand-400">8+</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold">Credentials</span>
+                    </div>
+                    <div>
+                        <span class="block text-2.5xl sm:text-3xl font-extrabold text-cyanBrand-500">100%</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold">SEO Focus</span>
+                    </div>
+                    <div>
+                        <span class="block text-2.5xl sm:text-3xl font-extrabold text-indigo-500 dark:text-indigo-400">Immediate</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold">Joining</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Image Frame / Premium Portrait Integration -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="relative w-72 h-96 sm:w-80 sm:h-[450px] md:w-96 md:h-[500px]">
+                    <!-- Decorative backgrounds -->
+                    <div class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-brand-500 to-cyanBrand-400 rotate-6 opacity-20 blur-md"></div>
+                    <div class="absolute inset-0 rounded-3xl bg-gradient-to-bl from-purple-600 to-emerald-400 -rotate-3 opacity-15"></div>
+                    
+                    <!-- Portrait Frame hosting 'WhatsApp Image 2026-01-11 at 11.20.43 AM.jpeg' -->
+                    <div class="absolute inset-0 rounded-3xl overflow-hidden bg-slate-200 dark:bg-darkCard border border-slate-200 dark:border-slate-850 flex items-center justify-center shadow-2xl">
+                        <div class="relative w-full h-full flex flex-col justify-end">
+                            <img src="WhatsApp Image 2026-01-11 at 11.20.43 AM.jpeg" 
+                                 alt="Akhil K Baburaj portrait" 
+                                 class="absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 hover:scale-105"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/400x500/111827/ffffff?text=Akhil+K+Baburaj'">
+
+                            <!-- Gradient Muted Bottom Overlay -->
+                            <div class="relative p-6 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent w-full text-white text-center">
+                                <h3 class="font-bold text-xl tracking-tight">Akhil K Baburaj</h3>
+                                <p class="text-xs text-brand-300 font-semibold tracking-widest uppercase mt-1">Growth Specialist & Web Developer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-24 bg-white dark:bg-darkCard/30 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-base text-brand-600 dark:text-brand-400 font-bold tracking-wider uppercase">Professional Profile</h2>
+                <p class="mt-2 text-3xl font-extrabold sm:text-4xl text-slate-900 dark:text-white">
+                    Creative Digital Marketer with Web Development Mastery
+                </p>
+                <div class="mt-4 h-1 w-16 bg-gradient-to-r from-brand-500 to-cyanBrand-400 mx-auto rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white">The Synergy of Strategy and Technology</h3>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-lg">
+                        I am a dedicated digital marketer focused on creating effective online marketing strategies that improve brand visibility, generate high-quality leads, and drive business growth. 
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-lg">
+                        What sets me apart is my ability to construct and launch professional websites tailored to client requirements, combining marketing optimization (SEO, conversion mechanics) with fundamental technical skills. I make sure your landing pages don't just look modern, but load fast, rank naturally on search engines, and convert visitors into buyers.
+                    </p>
+                    
+                    <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="flex items-start gap-3 p-4 bg-slate-50 dark:bg-darkCard rounded-2xl border border-slate-100 dark:border-slate-800">
+                            <span class="p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400">
+                                <i data-lucide="check-circle" class="w-5 h-5"></i>
+                            </span>
+                            <div>
+                                <h4 class="font-bold text-slate-900 dark:text-white">Immediate Joiner</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Available to join your team today</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 bg-slate-50 dark:bg-darkCard rounded-2xl border border-slate-100 dark:border-slate-800">
+                            <span class="p-2.5 rounded-lg bg-brand-50 dark:bg-brand-950/50 text-brand-600 dark:text-brand-400">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </span>
+                            <div>
+                                <h4 class="font-bold text-slate-900 dark:text-white">Location Focus</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Thrissur, Kerala</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Facts & Qualifications Context -->
+                <div class="space-y-6 lg:pl-6 bg-slate-50 dark:bg-darkCard p-8 rounded-3xl border border-slate-100 dark:border-slate-800/80">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i data-lucide="user-check" class="text-brand-500"></i> Core Information
+                    </h3>
+                    
+                    <div class="space-y-4 divide-y divide-slate-200 dark:divide-slate-800">
+                        <div class="pt-0 pb-3 flex justify-between items-center text-sm">
+                            <span class="text-slate-500 dark:text-slate-400 font-medium">B.com Finance Degree</span>
+                            <span class="text-slate-900 dark:text-slate-200 font-bold">Calicut University</span>
+                        </div>
+                        <div class="pt-3.5 pb-3 flex justify-between items-center text-sm">
+                            <span class="text-slate-500 dark:text-slate-400 font-medium">Languages</span>
+                            <span class="text-slate-900 dark:text-slate-200 font-bold">English, Malayalam (Native), Hindi</span>
+                        </div>
+                        <div class="pt-3.5 pb-3 flex justify-between items-center text-sm">
+                            <span class="text-slate-500 dark:text-slate-400 font-medium">Retail Operations Experience</span>
+                            <span class="text-slate-900 dark:text-slate-200 font-bold">4+ Years</span>
+                        </div>
+                        <div class="pt-3.5 pb-3 flex justify-between items-center text-sm">
+                            <span class="text-slate-500 dark:text-slate-400 font-medium">SEO & Growth Audit Focus</span>
+                            <span class="text-slate-900 dark:text-slate-200 font-bold">On-Page, Off-Page & Technical</span>
+                        </div>
+                        <div class="pt-3.5 pb-0 flex justify-between items-center text-sm">
+                            <span class="text-slate-500 dark:text-slate-400 font-medium">Preferred Contact Channel</span>
+                            <span class="text-brand-500 font-bold hover:underline"><a href="mailto:mail2akhilkb@gmail.com">mail2akhilkb@gmail.com</a></span>
+                        </div>
+                    </div>
+
+                    <!-- CTA to check credentials -->
+                    <div class="pt-2">
+                        <a href="#credentials" class="w-full py-3.5 text-center inline-block bg-brand-500/10 hover:bg-brand-500/20 text-brand-600 dark:text-brand-300 font-bold text-sm rounded-xl border border-brand-500/20 transition-all">
+                            Verify Professional Certifications Below
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Timeline Section -->
+    <section id="experience" class="py-24 bg-slate-50 dark:bg-darkBg transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-base text-cyanBrand-500 font-bold tracking-wider uppercase">Career Pathway</h2>
+                <p class="mt-2 text-3xl font-extrabold sm:text-4xl text-slate-900 dark:text-white">Professional Experience</p>
+                <div class="mt-4 h-1 w-16 bg-gradient-to-r from-cyanBrand-400 to-brand-500 mx-auto rounded"></div>
+            </div>
+
+            <div class="max-w-4xl mx-auto relative border-l-2 border-brand-200 dark:border-brand-900/60 pl-6 sm:pl-8 space-y-12">
+                <!-- CDA Academy Internship -->
+                <div class="relative group">
+                    <span class="absolute -left-[39px] sm:-left-[47px] top-1.5 w-6 h-6 rounded-full bg-gradient-to-tr from-brand-500 to-cyanBrand-400 ring-4 ring-slate-50 dark:ring-darkBg flex items-center justify-center">
+                        <i data-lucide="briefcase" class="w-3.5 h-3.5 text-white"></i>
+                    </span>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-brand-50 dark:bg-brand-950/50 text-brand-600 dark:text-brand-300 mb-2 border border-brand-100 dark:border-brand-900/60">
+                        Dec 2025 - Present
+                    </span>
+                    <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white group-hover:text-brand-500 dark:group-hover:text-brand-400 transition-colors">Digital Marketing Specialist (Internship)</h3>
+                    <p class="text-base font-bold text-slate-600 dark:text-slate-400 mt-1">CDA Academy, Kerala</p>
+                    
+                    <div class="mt-4 space-y-3 text-slate-650 dark:text-slate-300 bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm leading-relaxed text-sm">
+                        <p class="font-medium text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-2 mb-2">Designed and implemented a multi-channel digital roadmap:</p>
+                        <ul class="space-y-2.5 list-none">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="arrow-right-circle" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i>
+                                <span>Built & optimized a custom website from scratch, structuring landing page mechanics for speed and UI/UX.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="arrow-right-circle" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i>
+                                <span>Conducted comprehensive keyword research, implementing on-page SEO techniques (meta configurations, structured heading maps, and internal linkage).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="arrow-right-circle" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i>
+                                <span>Executed active technical SEO audits, resolving crawlability errors, core page structure indexes, and speed hurdles.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="arrow-right-circle" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i>
+                                <span>Implemented Off-page SEO strategies such as authority directory submission, guest writing, and backlink structuring.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="arrow-right-circle" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i>
+                                <span>Built & tested Google Ads (Search & Display) and Meta campaigns for optimization modeling and audience pixel tracking.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Cashier - VM Hypermarket -->
+                <div class="relative group">
+                    <span class="absolute -left-[39px] sm:-left-[47px] top-1.5 w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-800 ring-4 ring-slate-50 dark:ring-darkBg flex items-center justify-center">
+                        <i data-lucide="wallet" class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400"></i>
+                    </span>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 mb-2">
+                        2023 - 2025
+                    </span>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">Cashier</h3>
+                    <p class="text-sm font-semibold text-slate-500 dark:text-slate-400">VM Hypermarket, Kerala</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">
+                        Managed POS terminal checkouts with high-volume digital, card, and cash reconciliations. Supported daily billing operations, audited transactions accuracy, and provided high-quality customer care.
+                    </p>
+                </div>
+
+                <!-- Floor Manager - Super Value Hypermarket -->
+                <div class="relative group">
+                    <span class="absolute -left-[39px] sm:-left-[47px] top-1.5 w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-800 ring-4 ring-slate-50 dark:ring-darkBg flex items-center justify-center">
+                        <i data-lucide="users" class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400"></i>
+                    </span>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 mb-2">
+                        2022 - 2023
+                    </span>
+                    <span class="ml-2 inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/10 text-amber-500 tracking-wider uppercase">Promoted</span>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">Floor Manager</h3>
+                    <p class="text-sm font-semibold text-slate-500 dark:text-slate-400">Super Value Hypermarket, Kerala</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">
+                        Promoted due to leadership and accurate store performance. Coordinated checkout staff, audited customer demand cycles, and oversaw promotional shelf displays to improve conversion indices.
+                    </p>
+                </div>
+
+                <!-- Cashier - Super Value Hypermarket -->
+                <div class="relative group">
+                    <span class="absolute -left-[39px] sm:-left-[47px] top-1.5 w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-800 ring-4 ring-slate-50 dark:ring-darkBg flex items-center justify-center">
+                        <i data-lucide="wallet" class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400"></i>
+                    </span>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 mb-2">
+                        2021 - 2022
+                    </span>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">Cashier</h3>
+                    <p class="text-sm font-semibold text-slate-500 dark:text-slate-400">Super Value Hypermarket, Kerala</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">
+                        Handled point-of-sale customer flows efficiently. Performed physical cash auditing, prepared daily ledger closures, and coordinated with floor managers during high-traffic intervals.
+                    </p>
+                </div>
+
+                <!-- Sales Executive - SRS Group -->
+                <div class="relative group">
+                    <span class="absolute -left-[39px] sm:-left-[47px] top-1.5 w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-800 ring-4 ring-slate-50 dark:ring-darkBg flex items-center justify-center">
+                        <i data-lucide="target" class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400"></i>
+                    </span>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 mb-2">
+                        2019 - 2020
+                    </span>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">Sales Executive</h3>
+                    <p class="text-sm font-semibold text-slate-500 dark:text-slate-400">SRS Group of Companies, Kerala</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">
+                        Maintained client pipeline directories, recorded critical sales logs, analyzed market factors, and met team targets within set deadlines.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section (With Interactive Filtering) -->
+    <section id="skills" class="py-24 bg-white dark:bg-darkCard/30 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-base text-brand-600 dark:text-brand-400 font-bold tracking-wider uppercase">Capabilities Matrix</h2>
+                <p class="mt-2 text-3xl font-extrabold sm:text-4xl text-slate-900 dark:text-white">Skill Sets & Technologies</p>
+                <div class="mt-4 h-1 w-16 bg-gradient-to-r from-brand-500 to-cyanBrand-400 mx-auto rounded"></div>
+                
+                <!-- Filter Tabs -->
+                <div class="mt-8 flex flex-wrap justify-center gap-2">
+                    <button onclick="filterSkills('all')" id="btn-skill-all" class="skill-tab-btn px-5 py-2.5 text-sm font-bold rounded-xl bg-brand-600 text-white shadow-lg shadow-brand-500/20 transition-all">
+                        All Skills
+                    </button>
+                    <button onclick="filterSkills('marketing')" id="btn-skill-marketing" class="skill-tab-btn px-5 py-2.5 text-sm font-semibold rounded-xl bg-slate-100 dark:bg-darkCard hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all">
+                        Digital Marketing
+                    </button>
+                    <button onclick="filterSkills('dev')" id="btn-skill-dev" class="skill-tab-btn px-5 py-2.5 text-sm font-semibold rounded-xl bg-slate-100 dark:bg-darkCard hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all">
+                        Web Development
+                    </button>
+                    <button onclick="filterSkills('tools')" id="btn-skill-tools" class="skill-tab-btn px-5 py-2.5 text-sm font-semibold rounded-xl bg-slate-100 dark:bg-darkCard hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all">
+                        Tools & Analytics
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Skills Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="skills-grid">
+                
+                <!-- SEO -->
+                <div class="skill-card bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800/80 shadow-sm hover:shadow-md transition-all duration-300" data-category="marketing">
+                    <div class="w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-950/50 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-4">
+                        <i data-lucide="search" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-1.5 text-slate-900 dark:text-white">Search Engine Optimization</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-3 uppercase tracking-wider font-semibold">On-Page, Off-Page & Technical</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Structuring local business profiles, indexing keywords, analyzing site crawlability, and executing speed audits.</p>
+                    <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-brand-500 to-cyanBrand-400 h-full w-[95%]"></div>
+                    </div>
+                </div>
+
+                <!-- Google Ads -->
+                <div class="skill-card bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800/80 shadow-sm hover:shadow-md transition-all duration-300" data-category="marketing">
+                    <div class="w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-950/50 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-4">
+                        <i data-lucide="trending-up" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-1.5 text-slate-900 dark:text-white">Google Ads Campaigns</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-3 uppercase tracking-wider font-semibold">Search, Display & Video Performance</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Building key phrase search ads, structural negatives planning, ad extension setup, and performance budget forecasting.</p>
+                    <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-brand-500 to-cyanBrand-400 h-full w-[92%]"></div>
+                    </div>
+                </div>
+
+                <!-- Meta Ads -->
+                <div class="skill-card bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800/80 shadow-sm hover:shadow-md transition-all duration-300" data-category="marketing">
+                    <div class="w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-950/50 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-4">
+                        <i data-lucide="facebook" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-1.5 text-slate-900 dark:text-white">Meta Ads</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-3 uppercase tracking-wider font-semibold">Facebook & Instagram Campaigns</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Creating demographic interest structures, retargeting funnels, and dynamic creative copies with solid ROI targeting.</p>
+                    <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-brand-500 to-cyanBrand-400 h-full w-[89%]"></div>
+                    </div>
+                </div>
+
+                <!-- WordPress Development -->
+                <div class="skill-card bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800/80 shadow-sm hover:shadow-md transition-all duration-300" data-category="dev">
+                    <div class="w-12 h-12 rounded-xl bg-cyanBrand-50 dark:bg-cyanBrand-950/50 text-cyanBrand-500 flex items-center justify-center mb-4">
+                        <i data-lucide="layout" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-1.5 text-slate-900 dark:text-white">WordPress Website Dev</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-3 uppercase tracking-wider font-semibold">Custom Design & Landing Pages</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Building fast WordPress structures from scratch. Customizing elements for intuitive user interfaces and layouts.</p>
+                    <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-brand-500 to-cyanBrand-400 h-full w-[90%]"></div>
+                    </div>
+                </div>
+
+                <!-- Responsive & Optimization -->
+                <div class="skill-card bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800/80 shadow-sm hover:shadow-md transition-all duration-300" data-category="dev">
+                    <div class="w-12 h-12 rounded-xl bg-cyanBrand-50 dark:bg-cyanBrand-950/50 text-cyanBrand-500 flex items-center justify-center mb-4">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-1.5 text-slate-900 dark:text-white">Speed & Responsive Optimization</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-3 uppercase tracking-wider font-semibold">Core Web Vitals Performance</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Optimizing image payloads, leveraging caching rules, and cleaning code scripts to achieve top speed benchmarks on mobile and desktop.</p>
+                    <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-brand-500 to-cyanBrand-400 h-full w-[88%]"></div>
+                    </div>
+                </div>
+
+                <!-- Analytics Tools -->
+                <div class="skill-card bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800/80 shadow-sm hover:shadow-md transition-all duration-300" data-category="tools">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-500 flex items-center justify-center mb-4">
+                        <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-1.5 text-slate-900 dark:text-white">Marketing Analytics</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-3 uppercase tracking-wider font-semibold">GA4 & Google Tag Manager</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Mapping conversion pathways, setting pixel tags, deploying event listeners via GTM, and extracting custom reporting insights.</p>
+                    <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-brand-500 to-cyanBrand-400 h-full w-[92%]"></div>
+                    </div>
+                </div>
+
+                <!-- SEO Tools (Ahrefs, SEMrush) -->
+                <div class="skill-card bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800/80 shadow-sm hover:shadow-md transition-all duration-300" data-category="tools">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-500 flex items-center justify-center mb-4">
+                        <i data-lucide="search-code" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-1.5 text-slate-900 dark:text-white">Keyword Audit Engines</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-3 uppercase tracking-wider font-semibold">SEMrush, Ahrefs & Search Console</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Deploying automated audit profiles, doing competitive research, monitoring keyword rank indexes, and evaluating search visibility gaps.</p>
+                    <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-brand-500 to-cyanBrand-400 h-full w-[91%]"></div>
+                    </div>
+                </div>
+
+                <!-- Local SEO & Profile Optimization -->
+                <div class="skill-card bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800/80 shadow-sm hover:shadow-md transition-all duration-300" data-category="marketing">
+                    <div class="w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-950/50 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-4">
+                        <i data-lucide="map-pin" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-1.5 text-slate-900 dark:text-white">Local SEO & GMB Optimization</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-3 uppercase tracking-wider font-semibold">Google Business Profile Tuning</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Improving search positions in local business directories through strategic map listing optimizations and location structures.</p>
+                    <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-brand-500 to-cyanBrand-400 h-full w-[90%]"></div>
+                    </div>
+                </div>
+
+                <!-- Office & Accounting (Excel, Tally) -->
+                <div class="skill-card bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800/80 shadow-sm hover:shadow-md transition-all duration-300" data-category="tools">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-500 flex items-center justify-center mb-4">
+                        <i data-lucide="table-properties" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-1.5 text-slate-900 dark:text-white">Data Systems & Tally</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-3 uppercase tracking-wider font-semibold">Tally ERP9 & Microsoft Excel Specialist</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Expert ledger management, performance formulas, data pivot processing, and transaction reporting structures.</p>
+                    <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-brand-500 to-cyanBrand-400 h-full w-[94%]"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="credentials" class="py-24 bg-slate-50 dark:bg-darkBg transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-base text-cyanBrand-500 font-bold tracking-wider uppercase">Credentials</h2>
+                <p class="mt-2 text-3xl font-extrabold sm:text-4xl text-slate-900 dark:text-white">Professional Certifications</p>
+                <div class="mt-4 h-1 w-16 bg-gradient-to-r from-cyanBrand-400 to-brand-500 mx-auto rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Google Ads Search -->
+                <div class="p-6 bg-white dark:bg-darkCard rounded-2xl border border-slate-200 dark:border-slate-800/80 hover:shadow-lg transition-all duration-300 text-center relative group">
+                    <span class="absolute top-4 right-4 text-[9px] uppercase font-bold tracking-widest text-brand-500 bg-brand-50 dark:bg-brand-950/40 px-2 py-0.5 rounded-full border border-brand-100 dark:border-brand-900/60">PPC</span>
+                    <div class="w-14 h-14 bg-brand-500/10 text-brand-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="search" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="font-extrabold text-slate-900 dark:text-white text-lg">Google Ads Search</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Managing structural bidding keywords, matched copy models, and budget distributions.</p>
+                </div>
+
+                <!-- Google Analytics -->
+                <div class="p-6 bg-white dark:bg-darkCard rounded-2xl border border-slate-200 dark:border-slate-800/80 hover:shadow-lg transition-all duration-300 text-center relative group">
+                    <span class="absolute top-4 right-4 text-[9px] uppercase font-bold tracking-widest text-emerald-500 bg-emerald-50 dark:bg-emerald-950/30 px-2 py-0.5 rounded-full border border-emerald-100 dark:border-emerald-900/40">Tracking</span>
+                    <div class="w-14 h-14 bg-emerald-500/10 text-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="bar-chart-3" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="font-extrabold text-slate-900 dark:text-white text-lg">Google Analytics</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Proficient tracking setups, cohort tracking models, and cross-channel event captures.</p>
+                </div>
+
+                <!-- SEMrush SEO -->
+                <div class="p-6 bg-white dark:bg-darkCard rounded-2xl border border-slate-200 dark:border-slate-800/80 hover:shadow-lg transition-all duration-300 text-center relative group">
+                    <span class="absolute top-4 right-4 text-[9px] uppercase font-bold tracking-widest text-amber-500 bg-amber-50 dark:bg-amber-950/30 px-2 py-0.5 rounded-full border border-amber-100 dark:border-amber-900/40">SEO</span>
+                    <div class="w-14 h-14 bg-amber-500/10 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="check-square" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="font-extrabold text-slate-900 dark:text-white text-lg">SEMrush SEO Certificate</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Authority link structures, backlink density audits, and competitive indexing analytics.</p>
+                </div>
+
+                <!-- HubSpot Certification -->
+                <div class="p-6 bg-white dark:bg-darkCard rounded-2xl border border-slate-200 dark:border-slate-800/80 hover:shadow-lg transition-all duration-300 text-center relative group">
+                    <span class="absolute top-4 right-4 text-[9px] uppercase font-bold tracking-widest text-orange-500 bg-orange-50 dark:bg-orange-950/30 px-2 py-0.5 rounded-full border border-orange-100 dark:border-orange-900/40">Inbound</span>
+                    <div class="w-14 h-14 bg-orange-500/10 text-orange-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="award" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="font-extrabold text-slate-900 dark:text-white text-lg">HubSpot Certification</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Analyzing digital marketing lifecycle strategies and strategic conversion layouts.</p>
+                </div>
+
+                <!-- Google Ads Video -->
+                <div class="p-6 bg-white dark:bg-darkCard rounded-2xl border border-slate-200 dark:border-slate-800/80 hover:shadow-lg transition-all duration-300 text-center relative group">
+                    <span class="absolute top-4 right-4 text-[9px] uppercase font-bold tracking-widest text-brand-500 bg-brand-50 dark:bg-brand-950/40 px-2 py-0.5 rounded-full border border-brand-100 dark:border-brand-900/60">Video</span>
+                    <div class="w-14 h-14 bg-brand-500/10 text-brand-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="video" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="font-extrabold text-slate-900 dark:text-white text-lg">Google Ads Video</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Setting up video campaigns on YouTube aligned with business target profiles.</p>
+                </div>
+
+                <!-- Google Ads Display -->
+                <div class="p-6 bg-white dark:bg-darkCard rounded-2xl border border-slate-200 dark:border-slate-800/80 hover:shadow-lg transition-all duration-300 text-center relative group">
+                    <span class="absolute top-4 right-4 text-[9px] uppercase font-bold tracking-widest text-brand-500 bg-brand-50 dark:bg-brand-950/40 px-2 py-0.5 rounded-full border border-brand-100 dark:border-brand-900/60">Display</span>
+                    <div class="w-14 h-14 bg-brand-500/10 text-brand-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="image" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="font-extrabold text-slate-900 dark:text-white text-lg">Google Ads Display</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Managing visual retargeting structures and audience segments across publisher networks.</p>
+                </div>
+
+                <!-- Google Powered Performance -->
+                <div class="p-6 bg-white dark:bg-darkCard rounded-2xl border border-slate-200 dark:border-slate-800/80 hover:shadow-lg transition-all duration-300 text-center relative group">
+                    <span class="absolute top-4 right-4 text-[9px] uppercase font-bold tracking-widest text-brand-500 bg-brand-50 dark:bg-brand-950/40 px-2 py-0.5 rounded-full border border-brand-100 dark:border-brand-900/60">Automation</span>
+                    <div class="w-14 h-14 bg-brand-500/10 text-brand-500 rounded-full flex items-center justify-center mb-4">
+                        <i data-lucide="zap" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="font-extrabold text-slate-900 dark:text-white text-lg">Powered Performance</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Integrating machine learning optimization mechanics across Google performance networks.</p>
+                </div>
+
+                <!-- Microsoft Excel Specialist -->
+                <div class="p-6 bg-white dark:bg-darkCard rounded-2xl border border-slate-200 dark:border-slate-800/80 hover:shadow-lg transition-all duration-300 text-center relative group">
+                    <span class="absolute top-4 right-4 text-[9px] uppercase font-bold tracking-widest text-blue-500 bg-blue-50 dark:bg-blue-950/30 px-2 py-0.5 rounded-full border border-blue-100 dark:border-blue-900/40">Data</span>
+                    <div class="w-14 h-14 bg-blue-500/10 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="file-spreadsheet" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="font-extrabold text-slate-900 dark:text-white text-lg">MS Excel Certification</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Certified Microsoft Office Specialist (2023) in advanced spreadsheet operations.</p>
+                </div>
+
+                <!-- Tally ERP9 Certification -->
+                <div class="p-6 bg-gradient-to-br from-brand-600 to-indigo-700 text-white rounded-2xl flex flex-col justify-center items-center text-center shadow-lg hover:shadow-brand-500/15 transition-all duration-300 relative">
+                    <span class="absolute top-4 right-4 text-[9px] uppercase font-bold tracking-widest text-white/90 bg-white/10 px-2 py-0.5 rounded-full">FinTech</span>
+                    <div class="w-14 h-14 bg-white/15 text-white rounded-full flex items-center justify-center mb-4">
+                        <i data-lucide="credit-card" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="font-extrabold text-lg">Tally ERP9 Certified</h4>
+                    <p class="text-xs text-brand-100 mt-2">Advanced credentials in business account keeping, billing management, and transaction closures.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 bg-white dark:bg-darkCard/30 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-base text-brand-600 dark:text-brand-400 font-bold tracking-wider uppercase">My Portfolio</h2>
+                <p class="mt-2 text-3xl font-extrabold sm:text-4xl text-slate-900 dark:text-white">Case Studies & Live Projects</p>
+                <div class="mt-4 h-1 w-16 bg-gradient-to-r from-brand-500 to-cyanBrand-400 mx-auto rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1 -->
+                <div class="group bg-slate-50 dark:bg-darkBg rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-850 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="h-48 bg-gradient-to-br from-brand-600 to-cyanBrand-500 relative overflow-hidden flex items-center justify-center text-white">
+                            <i data-lucide="globe" class="w-16 h-16 opacity-30 group-hover:scale-110 transition-transform duration-500"></i>
+                            <span class="absolute top-4 right-4 bg-slate-900/60 backdrop-blur text-brand-200 text-[10px] px-2.5 py-1 rounded-full font-bold uppercase tracking-wider">Web Dev & SEO</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-extrabold text-xl text-slate-900 dark:text-white mb-2 group-hover:text-brand-500 dark:group-hover:text-brand-400 transition-colors">Responsive WordPress Portal</h3>
+                            <p class="text-slate-550 dark:text-slate-400 text-sm mb-4 leading-relaxed">Designed and built a fast multi-page brand website optimized for mobile viewing, featuring customized tags, clean indexing structure, and localized meta schemas.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded font-bold">WordPress</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded font-bold">Technical SEO</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded font-bold">On-Page</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="group bg-slate-50 dark:bg-darkBg rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-850 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="h-48 bg-gradient-to-br from-indigo-600 to-purple-600 relative overflow-hidden flex items-center justify-center text-white">
+                            <i data-lucide="target" class="w-16 h-16 opacity-30 group-hover:scale-110 transition-transform duration-500"></i>
+                            <span class="absolute top-4 right-4 bg-slate-900/60 backdrop-blur text-indigo-200 text-[10px] px-2.5 py-1 rounded-full font-bold uppercase tracking-wider">Lead Gen</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-extrabold text-xl text-slate-900 dark:text-white mb-2 group-hover:text-brand-500 dark:group-hover:text-brand-400 transition-colors">Meta Ads Funnel Campaign</h3>
+                            <p class="text-slate-550 dark:text-slate-400 text-sm mb-4 leading-relaxed">Engineered target demographics, test creatives, and cost auditing rules to drive an active 35% performance spike in user acquisition leads.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded font-bold">Meta Business Manager</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded font-bold">A/B Testing</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded font-bold">Canva Design</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="group bg-slate-50 dark:bg-darkBg rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-850 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="h-48 bg-gradient-to-br from-emerald-500 to-cyanBrand-500 relative overflow-hidden flex items-center justify-center text-white">
+                            <i data-lucide="search-code" class="w-16 h-16 opacity-30 group-hover:scale-110 transition-transform duration-500"></i>
+                            <span class="absolute top-4 right-4 bg-slate-900/60 backdrop-blur text-cyanBrand-200 text-[10px] px-2.5 py-1 rounded-full font-bold uppercase tracking-wider">Technical Audit</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-extrabold text-xl text-slate-900 dark:text-white mb-2 group-hover:text-brand-500 dark:group-hover:text-brand-400 transition-colors">Advanced Competitor Rank Audit</h3>
+                            <p class="text-slate-550 dark:text-slate-400 text-sm mb-4 leading-relaxed">Conducted deep structural audits using SEMrush and Search Console, solving indexing errors, cleaning redirects, and mapping core crawl schedules.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded font-bold">SEMrush</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded font-bold">Search Console</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded font-bold">Redirect Mapping</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Contact Section -->
+    <section id="contact" class="py-24 bg-slate-50 dark:bg-darkBg transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-base text-brand-600 dark:text-brand-400 font-bold tracking-wider uppercase">Contact</h2>
+                <p class="mt-2 text-3xl font-extrabold sm:text-4xl text-slate-900 dark:text-white">Let's Collaborate</p>
+                <div class="mt-4 h-1 w-16 bg-gradient-to-r from-brand-500 to-cyanBrand-400 mx-auto rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Direct Contacts & Copy Widgets -->
+                <div class="lg:col-span-5 space-y-6">
+                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Professional Connections</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">Have an immediate vacancy or want to chat about a freelance optimization project? Get in touch directly over these verified communication pipelines!</p>
+                    
+                    <div class="space-y-4">
+                        <!-- Card 1: Email -->
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-darkCard border border-slate-200/60 dark:border-slate-800/80 shadow-sm hover:shadow-md transition-all duration-300">
+                            <div class="w-10 h-10 bg-brand-500/10 text-brand-500 rounded-xl flex items-center justify-center">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <span class="text-[10px] text-slate-400 uppercase font-semibold block">Direct Email</span>
+                                <a href="mailto:mail2akhilkb@gmail.com" class="block font-bold text-slate-950 dark:text-slate-100 hover:text-brand-500 text-sm truncate">mail2akhilkb@gmail.com</a>
+                            </div>
+                            <button onclick="copyToClipboard('mail2akhilkb@gmail.com', 'email-copy')" class="p-2.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl text-slate-400 hover:text-slate-600 transition-colors" aria-label="Copy Email">
+                                <i data-lucide="copy" id="email-copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Card 2: Phone -->
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-darkCard border border-slate-200/60 dark:border-slate-800/80 shadow-sm hover:shadow-md transition-all duration-300">
+                            <div class="w-10 h-10 bg-cyanBrand-500/10 text-cyanBrand-500 rounded-xl flex items-center justify-center">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <span class="text-[10px] text-slate-400 uppercase font-semibold block">Call / WhatsApp</span>
+                                <a href="tel:8156851284" class="block font-bold text-slate-950 dark:text-slate-100 hover:text-cyanBrand-500 text-sm truncate">+91 8156851284</a>
+                            </div>
+                            <button onclick="copyToClipboard('8156851284', 'phone-copy')" class="p-2.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl text-slate-400 hover:text-slate-600 transition-colors" aria-label="Copy Phone">
+                                <i data-lucide="copy" id="phone-copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Card 3: LinkedIn -->
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-darkCard border border-slate-200/60 dark:border-slate-800/80 shadow-sm hover:shadow-md transition-all duration-300">
+                            <div class="w-10 h-10 bg-blue-500/10 text-blue-500 rounded-xl flex items-center justify-center">
+                                <i data-lucide="linkedin" class="w-5 h-5"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <span class="text-[10px] text-slate-400 uppercase font-semibold block">LinkedIn Network</span>
+                                <a href="https://www.linkedin.com/in/akhil-k-baburaj" target="_blank" class="block font-bold text-slate-950 dark:text-slate-100 hover:text-blue-500 text-sm truncate">Akhil K Baburaj</a>
+                            </div>
+                            <a href="https://www.linkedin.com/in/akhil-k-baburaj" target="_blank" class="p-2.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl text-slate-400 hover:text-slate-600 transition-colors" aria-label="Open LinkedIn">
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+
+                        <!-- Card 4: Web Space -->
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-darkCard border border-slate-200/60 dark:border-slate-800/80 shadow-sm hover:shadow-md transition-all duration-300">
+                            <div class="w-10 h-10 bg-indigo-500/10 text-indigo-500 rounded-xl flex items-center justify-center">
+                                <i data-lucide="globe" class="w-5 h-5"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <span class="text-[10px] text-slate-400 uppercase font-semibold block">Personal Website</span>
+                                <a href="https://akhilkbaburaj.com/" target="_blank" class="block font-bold text-slate-950 dark:text-slate-100 hover:text-indigo-500 text-sm truncate">akhilkbaburaj.com</a>
+                            </div>
+                            <a href="https://akhilkbaburaj.com/" target="_blank" class="p-2.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl text-slate-400 hover:text-slate-600 transition-colors" aria-label="Open Personal Website">
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Card -->
+                <div class="lg:col-span-7 bg-white dark:bg-darkCard p-8 rounded-3xl border border-slate-200/60 dark:border-slate-800/80 shadow-lg">
+                    <form id="contact-form" onsubmit="handleContactFormSubmit(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="form-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Full Name</label>
+                                <input type="text" id="form-name" required class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-darkBg text-sm focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all text-slate-900 dark:text-white">
+                            </div>
+                            <div>
+                                <label for="form-email" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Email Address</label>
+                                <input type="email" id="form-email" required class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-darkBg text-sm focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all text-slate-900 dark:text-white">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="form-subject" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Project Goal / Inquiry Type</label>
+                            <input type="text" id="form-subject" placeholder="e.g. Hiring / SEO Consultation / Landing Page Setup" required class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-darkBg text-sm focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all text-slate-900 dark:text-white">
+                        </div>
+
+                        <div>
+                            <label for="form-message" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Project Brief / Message</label>
+                            <textarea id="form-message" rows="5" required placeholder="Write your project requirements or position details..." class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-darkBg text-sm focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all resize-none text-slate-900 dark:text-white"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 text-center font-bold text-white bg-gradient-to-r from-brand-600 to-cyanBrand-500 hover:from-brand-700 hover:to-cyanBrand-600 rounded-xl shadow-lg shadow-brand-500/20 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <span>Send Message</span>
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+
+                    <!-- Feedback Alert Banner -->
+                    <div id="form-feedback" class="hidden mt-4 p-4 rounded-xl border text-sm text-center font-semibold"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 dark:bg-slate-950/80 border-t border-slate-200 dark:border-slate-800/80 py-12 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <!-- Footer Logo -->
+            <div class="flex items-center gap-2">
+                <img src="A LOGO.png" alt="AK Logo Footer" class="h-10 w-auto object-contain dark:invert transition-all duration-300" onerror="this.onerror=null; this.src='https://placehold.co/120x48/8b5cf6/ffffff?text=AK'">
+            </div>
+            
+            <p class="text-xs text-slate-500 dark:text-slate-400 text-center sm:text-left">
+                &copy; <span id="current-year">2026</span> Akhil K Baburaj. All rights reserved.
+            </p>
+
+            <!-- Back to top trigger -->
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="p-2.5 rounded-xl bg-white dark:bg-darkCard hover:scale-110 transition-all text-slate-500 dark:text-slate-300 border border-slate-200 dark:border-slate-800 shadow-sm" aria-label="Scroll to Top">
+                <i data-lucide="arrow-up" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Core App Engine Scripts -->
+    <script>
+        // Init Lucide Icons globally
+        lucide.createIcons();
+
+        // Dynamically print current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Scroll Progress Bar Logic
+        window.addEventListener('scroll', () => {
+            const progress = document.getElementById('scroll-progress');
+            const totalScrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            if (totalScrollHeight > 0) {
+                const percentage = (window.scrollY / totalScrollHeight) * 100;
+                progress.style.width = `${percentage}%`;
+            }
+        });
+
+        // Theme Engine Toggling Config with Storage Persistence
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleBtnMobile = document.getElementById('theme-toggle-mobile');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeIconMobile = document.getElementById('theme-icon-mobile');
+
+        // Check stored theme or system settings
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeIcon.setAttribute('data-lucide', 'sun');
+            themeIconMobile.setAttribute('data-lucide', 'sun');
+        } else {
+            document.documentElement.classList.remove('dark');
+            themeIcon.setAttribute('data-lucide', 'moon');
+            themeIconMobile.setAttribute('data-lucide', 'moon');
+        }
+        lucide.createIcons();
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('color-theme', 'light');
+                themeIcon.setAttribute('data-lucide', 'moon');
+                themeIconMobile.setAttribute('data-lucide', 'moon');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('color-theme', 'dark');
+                themeIcon.setAttribute('data-lucide', 'sun');
+                themeIconMobile.setAttribute('data-lucide', 'sun');
+            }
+            lucide.createIcons();
+        }
+
+        themeToggleBtn.addEventListener('click', toggleTheme);
+        themeToggleBtnMobile.addEventListener('click', toggleTheme);
+
+        // Mobile Responsive Navigation Menus
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile nav on selecting an anchor link
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Dynamic Filtering Core Rules for Skills Card Selection
+        function filterSkills(category) {
+            const skillCards = document.querySelectorAll('.skill-card');
+            const buttons = document.querySelectorAll('.skill-tab-btn');
+
+            // Reset active style for buttons
+            buttons.forEach(btn => {
+                btn.className = "skill-tab-btn px-5 py-2.5 text-sm font-semibold rounded-xl bg-slate-100 dark:bg-darkCard hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all";
+            });
+
+            // Set styling for the selected filter option
+            const activeBtn = document.getElementById(`btn-skill-${category}`);
+            if (activeBtn) {
+                activeBtn.className = "skill-tab-btn px-5 py-2.5 text-sm font-bold rounded-xl bg-brand-600 text-white shadow-lg shadow-brand-500/20 transition-all";
+            }
+
+            // Animate card entries smoothly
+            skillCards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (category === 'all' || cardCategory === category) {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'scale(1)';
+                    }, 50);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 150);
+                }
+            });
+        }
+
+        // Action Utilities: Secure Copy to Clipboard Implementation
+        function copyToClipboard(text, iconId) {
+            // Using standard legacy clipboard command sequence for sandbox environments
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                const targetIcon = document.getElementById(iconId);
+                targetIcon.setAttribute('data-lucide', 'check');
+                targetIcon.classList.add('text-emerald-500');
+                lucide.createIcons();
+                
+                setTimeout(() => {
+                    targetIcon.setAttribute('data-lucide', 'copy');
+                    targetIcon.classList.remove('text-emerald-500');
+                    lucide.createIcons();
+                }, 2000);
+            } catch (err) {
+                console.error('Could not copy metadata: ', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Simulating the dynamic Contact submission
+        function handleContactFormSubmit(event) {
+            event.preventDefault();
+            const feedbackEl = document.getElementById('form-feedback');
+            const name = document.getElementById('form-name').value;
+
+            // Generate premium success feedback alert
+            feedbackEl.classList.remove('hidden');
+            feedbackEl.className = "mt-4 p-4 rounded-xl border text-sm text-center font-semibold bg-emerald-500/10 border-emerald-500 text-emerald-600 dark:text-emerald-400";
+            feedbackEl.innerHTML = `<strong>Thank you, ${name}!</strong> Your request was simulated successfully. I will reach out to you via your email soon!`;
+
+            // Reset target values
+            document.getElementById('contact-form').reset();
+
+            // Auto-hide banner after interval
+            setTimeout(() => {
+                feedbackEl.classList.add('hidden');
+            }, 6000);
+        }
+    </script>
+</body>
+</html>
